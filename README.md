@@ -1,9 +1,10 @@
 # CampusFest Growth Center — RISA Labs Growth APM Assignment
 
-**Candidate:** Sunil  
+**Candidate:** Sunil Parswal  
 **Selected Track:** Challenge A — Attendee Growth (Maximize Verified Unique External Visitors)  
 **Target City:** Bengaluru (Bengaluru Urban, Tier 1 India)  
-**Strategy Deck (3 Slides):** [CampusFest_Growth_Strategy_3_Slides.pdf](docs/CampusFest_Growth_Strategy_3_Slides.pdf) ([HTML source](docs/strategy-slides.html))
+**Strategy Deck (3 Slides):** [CampusFest_Growth_Strategy_3_Slides.pdf](docs/CampusFest_Growth_Strategy_3_Slides.pdf) ([HTML source](docs/strategy-slides.html))  
+**Live GitHub Repository:** https://github.com/SunilParswal/campusfest-growth-center
 
 ---
 
@@ -105,11 +106,26 @@ We audited both raw Excel workbooks exported from the assignment PDF links befor
 - **Stack:** Next.js 15 (App Router, TypeScript), Tailwind CSS v4, Recharts, Lucide Icons, SQLite via Node.js 22 native `node:sqlite` (`DatabaseSync`), Gemini 2.5 Flash REST Function-Calling API + deterministic SQL Analytical Engine fallback.
 - **Database Schema (`data/growth_center.db`):** 15 normalized tables initialized from immutable `data/baseline_campusfest_2025.json` (`event_meta`, `targets`, `team_members`, `campaigns`, `daily_marketing`, `people`, `interest_engagement`, `registrations`, `registration_history`, `checkins`, `sponsor_activations`, `tasks`, `strategy_bets`, `ai_conversations`, `ai_messages`, `ai_action_proposals`).
 - **AI Analyst Tools (`src/lib/analyst-tools.ts`):** `get_overview_metrics`, `get_campaign_performance`, `get_engagement_diagnostics`, `get_time_trends`, `get_tasks`, `run_what_if_simulation`, and `propose_action` (creates `pending` confirmation cards; database mutations execute strictly inside `/api/proposals/[id]/resolve` only upon explicit user approval).
-- **Tools & Pricing:** Built with open-source Node.js, Next.js, Tailwind CSS, Recharts, SQLite (`₹0`), and optional Google Gemini 2.5 Flash free/pay-as-you-go API (`GEMINI_API_KEY`).
+
+### Tools, Plans, Sources & Attribution (`Reused / Modified / Verified`)
+
+| Tool / Library / Data Source | Plan / License | Source Link | What Was Reused, Built/Modified, and Verified |
+|---|---|---|---|
+| **Next.js 15 + React 19 + TypeScript** | Free / MIT & Apache-2.0 | https://nextjs.org/ · https://react.dev/ | Reused App Router framework; built custom full-stack API routes (`/api/analytics`, `/api/campaigns`, `/api/tasks`, `/api/chat`, `/api/proposals`) and 4 UI modules; verified with `tsc --noEmit` & `next build`. |
+| **Tailwind CSS v4** | Free / MIT | https://tailwindcss.com/ | Reused utility framework; designed responsive SaaS command-center theme (`globals.css`, desktop + mobile drawer layouts); verified across desktop & mobile widths. |
+| **Recharts (`^2.15.1`)** | Free / MIT | https://recharts.org/ | Reused `BarChart`, `ComposedChart`, `AreaChart` components; wired to dynamic SQLite aggregates (`AnalyticsDashboard.tsx`) with custom INR/percentage tooltips; verified zero hardcoded numbers. |
+| **Lucide React Icons** | Free / ISC | https://lucide.dev/ | Reused UI icons across navigation, KPI cards, modals, and AI proposal cards. |
+| **Node.js 22 Native SQLite (`node:sqlite`)** | Free / MIT | https://nodejs.org/api/sqlite.html | Reused built-in `DatabaseSync`; designed custom 15-table normalized schema, WAL mode, transactional baseline reset, and Vercel `/tmp` fallback (`src/lib/db.ts`); verified persistence across server restarts. |
+| **Google Gemini API (`gemini-2.5-flash`)** | Free Tier / Pay-as-you-go (`GEMINI_API_KEY`) | https://ai.google.dev/ | Integrated REST function-calling loop (`src/lib/gemini-analyst.ts`) over live SQLite tools plus deterministic Live SQL Engine fallback (`src/lib/sql-analyst.ts`); verified SQL tool grounding, confirmation gates, and missing-data refusals. |
+| **Assignment Datasets (`Attendee` & `Sponsor` Workbooks)** | Supplied Historical Synthetic Data | [Attendee Sheet](https://docs.google.com/spreadsheets/d/1o7JKPu3AWkhlblF4i4qf7BEH5YTgW0O0/edit) · [Sponsor Sheet](https://docs.google.com/spreadsheets/d/1iVkqfl7FPr-uiAiBy5aFZtWS92_8O3zv/edit) | Audited both workbooks; deduplicated 26 Attendee IDs (`scripts/build-baseline.mjs`), excluded 60 non-external profiles, reconciled `Registration_History` & `Check-ins` (`admitted+verified`); verified against original Excel counts. |
+| **External Market Research (AISHE, BMRCL, Meta India)** | Public Reports | [AISHE](https://aishe.gov.in/) · [Namma Metro / The Hindu](https://www.thehindu.com/) · [Meta Ads Benchmarks](https://ibact.digital/) | Used Bengaluru Urban college count (`1,106–1,148`), Namma Metro daily riders (`7.57–8.51L`), and Meta student CPC (`₹10–30`) to ground Slide 1 TAM/SAM and CAC assumptions. |
+| **GitHub CLI + Render / Vercel** | Free Tiers | https://github.com/ · https://render.com/ · https://vercel.com/ | Hosted repo on GitHub; added `render.yaml` Blueprint for persistent Node 22 SQLite hosting and Vercel `/tmp` safe fallback (`vercel.com/pricing`). |
 
 ---
 
-## 7. Setup, Running Locally & Verification
+## 7. Setup, Deployment & Verification
+
+### Local Setup
 
 ```bash
 # 1. Install dependencies
@@ -126,6 +142,10 @@ npm run dev
 # 4. Run full automated QA test suite (against running server)
 npm run test:qa
 ```
+
+### One-Click Cloud Deployment Notes
+- **Render (Recommended for Persistent SQLite):** Included [`render.yaml`](render.yaml) runs Node `22.14.0` (`npm install && npm run build` → `npm run start`) with `data/growth_center.db`; add optional `GEMINI_API_KEY` in Render dashboard.
+- **Vercel:** `src/lib/db.ts` automatically detects `process.env.VERCEL` and stores `growth_center.db` in `/tmp/campusfest-data` (note: serverless `/tmp` resets on cold starts unless `src/lib/db.ts` is connected to Supabase/Neon Postgres).
 
 ### QA Test Results (Verified via `scripts/qa-test.mjs` & `scripts/run-qa-full.ps1`)
 All **27 automated API/analytics/AI assertions**, SSR page rendering (`GET / HTTP 200`), and **SQLite persistence across server restart** passed with exit code `0` on the production Next.js build (`next start`):

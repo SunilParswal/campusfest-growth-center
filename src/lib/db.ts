@@ -642,7 +642,7 @@ export function seedBaselineData(db: DatabaseSync, preserveChats = false) {
 
 export function getDb(): DatabaseSync {
   if (!globalState.__cfDb) {
-    const dbDir = path.join(process.cwd(), "data");
+    const dbDir = process.env.SQLITE_DIR || (process.env.VERCEL ? "/tmp/campusfest-data" : path.join(process.cwd(), "data"));
     fs.mkdirSync(dbDir, { recursive: true });
     const dbPath = path.join(dbDir, "growth_center.db");
     const db = new DatabaseSync(dbPath);
