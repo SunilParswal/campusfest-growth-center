@@ -255,7 +255,7 @@ export default function AiAnalystPanel({ cutoffDate, aiMode, hasGeminiKey, exter
               <div className="flex items-center gap-1.5 text-[10px] text-slate-500">
                 <Database className="h-2.5 w-2.5 text-emerald-600" />
                 <span>
-                  {engineStatus.hasKey ? "Gemini 2.5 Flash + Live SQLite Tools" : "Live SQL Analytical Engine"} · Cutoff: {cutoffDate}
+                  {engineStatus.hasKey ? "Gemini Live + SQLite Tools" : "Live SQL Analytical Engine"} · Cutoff: {cutoffDate}
                 </span>
               </div>
             </div>

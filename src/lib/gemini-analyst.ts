@@ -10,9 +10,17 @@ import {
 } from "./analyst-tools";
 
 interface GeminiToolCall {
+  id?: string;
   name: string;
   args: Record<string, unknown>;
 }
+
+const GEMINI_MODELS = [
+  "gemini-3-flash-preview",
+  "gemini-3.1-flash-lite",
+  "gemini-3.8-flash",
+  "gemini-flash-latest",
+];
 
 const SYSTEM_PROMPT = `You are the Embedded AI Growth Analyst for CampusFest Growth Center (Attendee Growth Challenge).
 CRITICAL GROUNDING & HONESTY RULES:
@@ -156,8 +164,6 @@ export async function runGeminiAnalyst(params: {
   userMessage: string;
   cutoffDate: string;
 }) {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(params.apiKey)}`;
-
   const contents: Array<{ role: string; parts: Array<Record<string, unknown>> }> = params.history
     .slice(-10)
     .map((m) => ({
@@ -172,32 +178,53 @@ export async function runGeminiAnalyst(params: {
 
   const toolsUsed: string[] = [];
   const proposals: Array<Record<string, unknown>> = [];
+  let activeModel = GEMINI_MODELS[0];
 
-  for (let round = 0; round < 5; round++) {
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-        contents,
-        tools: [{ functionDeclarations: FUNCTION_DECLARATIONS }],
-        generationConfig: { temperature: 0.2 },
-      }),
-    });
-
-    if (!res.ok) {
-      const errText = await res.text();
-      throw new Error(`Gemini API HTTP ${res.status}: ${errText.slice(0, 300)}`);
-    }
-
-    const json = (await res.json()) as {
+  for (let round = 0; round < 6; round++) {
+    let json: {
       candidates?: Array<{
         content?: {
           role?: string;
           parts?: Array<{ text?: string; functionCall?: GeminiToolCall }>;
         };
       }>;
-    };
+    } | null = null;
+    let lastError = "";
+
+    const modelsToTry = [activeModel, ...GEMINI_MODELS.filter((m) => m !== activeModel)];
+    for (const model of modelsToTry) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": params.apiKey,
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+          contents,
+          tools: [{ functionDeclarations: FUNCTION_DECLARATIONS }],
+          generationConfig: { temperature: 0.2 },
+        }),
+      });
+
+      if (res.ok) {
+        activeModel = model;
+        json = await res.json();
+        break;
+      }
+
+      const errText = await res.text();
+      lastError = `Gemini (${model}) HTTP ${res.status}: ${errText.slice(0, 260)}`;
+      // Retry next model on transient 404/429/500/503 errors
+      if (![404, 429, 500, 503].includes(res.status)) {
+        throw new Error(lastError);
+      }
+    }
+
+    if (!json) {
+      throw new Error(lastError || "All configured Gemini models returned transient errors.");
+    }
 
     const parts = json.candidates?.[0]?.content?.parts || [];
     const fnCalls = parts.filter((p) => p.functionCall).map((p) => p.functionCall!);
@@ -209,6 +236,7 @@ export async function runGeminiAnalyst(params: {
         toolsUsed: [...new Set(toolsUsed)],
         proposals,
         engine: "gemini_live" as const,
+        model: activeModel,
       };
     }
 
@@ -223,6 +251,7 @@ export async function runGeminiAnalyst(params: {
       }
       fnResponses.push({
         functionResponse: {
+          ...(call.id ? { id: call.id } : {}),
           name: call.name,
           response: { result },
         },
