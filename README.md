@@ -4,7 +4,8 @@
 **Selected Track:** Challenge A — Attendee Growth (Maximize Verified Unique External Visitors)  
 **Target City:** Bengaluru (Bengaluru Urban, Tier 1 India)  
 **Strategy Deck (3 Slides):** [CampusFest_Growth_Strategy_3_Slides.pdf](docs/CampusFest_Growth_Strategy_3_Slides.pdf) ([HTML source](docs/strategy-slides.html))  
-**Live GitHub Repository:** https://github.com/SunilParswal/campusfest-growth-center
+**Live GitHub Repository:** https://github.com/SunilParswal/campusfest-growth-center  
+**Live Deployed Application (Vercel):** https://campusfest-growth-center-khaki.vercel.app
 
 ---
 
@@ -153,7 +154,8 @@ All **27 automated API/analytics/AI assertions**, SSR page rendering (`GET / HTT
 - **IST Cutoff Snapshots:** Verified `2025-03-14` (`1,800` launch plan goal, `0` check-ins, `1,549` projected visitors) vs `2025-03-15` (`2,200` revised plan goal).
 - **CRUD & Live Propagation:** Verified Campaign creation (`C08`), metric logging (`+150` visitors → `2,200`, `+₹25,000` spend → `₹2,99,000`), editing (`paused`, `₹55,000`), cascade deletion back to `2,050`, and Task create/update/delete.
 - **AI Analyst & Human-in-the-Loop Workflow:** Verified all 8 prompt test queries, `pending` task confirmation gate (`6` tasks before approval → `7` after `/api/proposals/[id]/resolve`), follow-up comparison (`C03` vs `C05`), unfamiliar Day-1/Day-2 query (`1,430` / `1,345` / `725`), uncertainty refusals (demographics + Beardo bank receipts), live reaction to mutated targets (`3,000` goal → `-950` gap), and clean baseline restore. *(Note: QA ran in Live SQL Analytical Engine mode since `GEMINI_API_KEY` was unset in the test environment.)*
-- **Persistence Across Restart:** Verified newly created task `TSK-536053` persisted in `data/growth_center.db` after stopping and restarting `next start`, then restored baseline.
+- **Persistence Across Restart:** Verified newly created task `TSK-976071` persisted in `data/growth_center.db` after stopping and restarting `next start`, then restored baseline.
+- **Live Vercel Production Verification:** Executed `QA_BASE_URL=https://campusfest-growth-center-khaki.vercel.app node scripts/qa-test.mjs` — **all 27/27 checks passed** (`exit code 0`), plus verified public HTTP `200` on `/`, `/api/analytics`, and `/api/chat`, and cross-route `/tmp` SQLite synchronization on Vercel (`POST /api/tasks` reflected immediately in `GET /api/analytics`).
 
 ### Known Limitations
 1. Local SQLite persistence (`data/growth_center.db`) is ideal for local/VM evaluation; for ephemeral serverless hosting (e.g. Vercel free tier), swap `src/lib/db.ts` to PostgreSQL/Supabase.
