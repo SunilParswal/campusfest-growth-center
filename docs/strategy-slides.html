@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CampusFest Growth Strategy — Challenge A: Attendee Growth</title>
+  <style>
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      background: #e2e8f0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .slide {
+      width: 13.333in;
+      height: 7.5in;
+      background: #ffffff;
+      padding: 0.34in 0.44in 0.30in;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      overflow: hidden;
+      position: relative;
+    }
+    .slide:last-child {
+      page-break-after: auto;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .kicker {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #2563eb;
+      margin-bottom: 2px;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 10.5px;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .meta-badge {
+      text-align: right;
+      font-size: 10px;
+      color: #334155;
+      line-height: 1.4;
+    }
+    .meta-badge strong {
+      color: #0f172a;
+      font-size: 11px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+    }
+    .card-white {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1e293b;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      padding: 1.5px 6px;
+      border-radius: 99px;
+      font-size: 8.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .pill-blue { background: #dbeafe; color: #1d4ed8; }
+    .pill-green { background: #d1fae5; color: #047857; }
+    .pill-amber { background: #fef3c7; color: #b45309; }
+    .pill-rose { background: #ffe4e6; color: #be123c; }
+    .pill-slate { background: #e2e8f0; color: #334155; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.4px;
+    }
+    th {
+      text-align: left;
+      font-weight: 700;
+      color: #475569;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding: 4px 5px;
+      font-size: 8.6px;
+      text-transform: uppercase;
+      background: #f1f5f9;
+    }
+    td {
+      padding: 4.2px 5px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #0f172a;
+      vertical-align: top;
+      line-height: 1.32;
+    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .bold { font-weight: 700; }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .kpi {
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 7px 9px;
+      background: #ffffff;
+    }
+    .kpi-label { font-size: 8.5px; font-weight: 600; color: #64748b; text-transform: uppercase; }
+    .kpi-val { font-size: 16px; font-weight: 800; color: #0f172a; margin: 1px 0; }
+    .kpi-sub { font-size: 8.5px; color: #475569; }
+    .list-tight li {
+      font-size: 9.3px;
+      line-height: 1.35;
+      color: #1e293b;
+      margin-bottom: 4px;
+      margin-left: 13px;
+    }
+    .footer {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 5px;
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.2px;
+      color: #64748b;
+    }
+    .callout-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 8px;
+    }
+    .callout {
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 9px;
+      line-height: 1.33;
+    }
+    .c-green { background: #ecfdf5; border: 1px solid #a7f3d0; }
+    .c-amber { background: #fffbeb; border: 1px solid #fde68a; }
+    .c-rose { background: #fff1f2; border: 1px solid #fecdd3; }
+    .c-blue { background: #eff6ff; border: 1px solid #bfdbfe; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== SLIDE 1 ==================== -->
+  <section class="slide">
+    <div>
+      <div class="header">
+        <div>
+          <div class="kicker">RISA Labs Growth APM Assignment · Challenge A: Attendee Growth</div>
+          <h1>Slide 1 — How High Can You Aim? (Bengaluru Flagship Scale-Up)</h1>
+          <p class="subtitle">Target: 5,000 Verified External Visitors (Base, +144% YoY) · 6,500 (Stretch, +217% YoY) on ₹6.0L Budget</p>
+        </div>
+        <div class="meta-badge">
+          <div>Candidate: <strong>Sunil</strong></div>
+          <div>Selected Track: <strong>Challenge A (Attendee Growth)</strong></div>
+          <div>City: <strong>Bengaluru Urban (Tier 1)</strong></div>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi">
+          <div class="kpi-label">2025 Historical Baseline</div>
+          <div class="kpi-val">2,050 Visitors</div>
+          <div class="kpi-sub">Missed 2,200 goal (-6.8%) · ₹2.74L spend · ₹133.66 CAC</div>
+        </div>
+        <div class="kpi" style="border-color:#93c5fd; background:#eff6ff;">
+          <div class="kpi-label" style="color:#1d4ed8;">2026 Base Target</div>
+          <div class="kpi-val" style="color:#1e3a8a;">5,000 Visitors</div>
+          <div class="kpi-sub">₹6.0L budget · ₹120.00 CAC (-10.2%) · 70% venue load</div>
+        </div>
+        <div class="kpi" style="border-color:#6ee7b7; background:#ecfdf5;">
+          <div class="kpi-label" style="color:#047857;">2026 Stretch Target</div>
+          <div class="kpi-val" style="color:#065f46;">6,500 Visitors</div>
+          <div class="kpi-sub">₹6.0L budget · ₹92.31 CAC (-30.9%) · 94.3% venue load</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">2-Day Venue Capacity</div>
+          <div class="kpi-val">5,000 / Day</div>
+          <div class="kpi-sub">10,000 visitor-days max · 40–45% 2-day repeat rate</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left Column: City Justification & Segment Sizing -->
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <div class="card">
+            <div class="card-title">
+              <span>Why Challenge A &amp; Why Bengaluru?</span>
+              <span class="pill pill-blue">Data + AISHE/BMRCL</span>
+            </div>
+            <ul class="list-tight">
+              <li><strong>Why Challenge A:</strong> Attendee workbook includes full spend (₹2.74L), engagement (11,650 logs), and verified check-ins; Sponsor workbook lacks bank cash receipts &amp; campaign spend data.</li>
+              <li><strong>Audience &amp; College Density [Researched]:</strong> Bengaluru Urban is <strong>#1 in India</strong> with <strong>1,106–1,148 colleges</strong> (AISHE); Karnataka GER 41.8%, 69 colleges/lakh vs. 32 national median.</li>
+              <li><strong>Ecosystem &amp; Sponsors [Researched]:</strong> Dense hub (RVCE <em>8th Mile</em>, BMSCE <em>Utsav</em> 30k–40k cumulative, PES <em>Aatmatrisha</em> 20k–30k, IISc, IIM-B, Christ) + D2C/EV/EdTech sponsors.</li>
+              <li><strong>Accessibility &amp; Execution [Researched]:</strong> Namma Metro carries <strong>7.57–8.51L avg daily riders</strong> (10.82L peak), connecting campuses cleanly for a 2-day April weekend fest.</li>
+            </ul>
+          </div>
+
+          <div class="card-white">
+            <div class="card-title">
+              <span>Market Sizing: 800k TAM → 600k SAM</span>
+              <span class="pill pill-slate">Priority Segments</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Priority Segment</th>
+                  <th class="num">Pool (SAM)</th>
+                  <th class="num">Reachable</th>
+                  <th>Dataset Anchor &amp; Rationale</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>P1: Campus Club Cohorts</strong><br/>Top 60 metro colleges</td>
+                  <td class="num">150,000</td>
+                  <td class="num">65,000</td>
+                  <td>C04 (91.7% show-up, ₹80.52 CAC) &amp; C01 (81.3%, ₹107.69). High peer accountability.</td>
+                </tr>
+                <tr>
+                  <td><strong>P2: Peer Referral Circles</strong><br/>Student squads &amp; WA groups</td>
+                  <td class="num">200,000</td>
+                  <td class="num">65,000</td>
+                  <td>C05 (lowest ₹69.09 CAC, 85.9% show-up) + C07 (89.2%) + 125 organic walk-ins.</td>
+                </tr>
+                <tr>
+                  <td><strong>P3: Search &amp; Metro Youth</strong><br/>18–24 Reels / event searchers</td>
+                  <td class="num">250,000</td>
+                  <td class="num">50,000</td>
+                  <td>C06 (₹71.79 CAC) + re-engineered C02/C03 (historically 35% lead→vis leak).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right Column: Quantitative Funnel Model -->
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <div class="card-white">
+            <div class="card-title">
+              <span>Bottom-Up Quantitative Funnel Model (External Visitors Only)</span>
+              <span class="pill pill-green">Mathematically Reconciled</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Funnel Stage / Metric</th>
+                  <th class="num">2025 Actual</th>
+                  <th class="num">2026 Base</th>
+                  <th class="num">2026 Stretch</th>
+                  <th>Key Drivers &amp; Assumptions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Reachable Students</strong></td>
+                  <td class="num">1.03M imp*</td>
+                  <td class="num">180,000</td>
+                  <td class="num">240,000</td>
+                  <td>30% Base / 40% Stretch of 600k SAM (viral K-factor).</td>
+                </tr>
+                <tr>
+                  <td><strong>Identified Leads</strong> <span style="font-size:8px;color:#64748b">(camp + walk-in)</span></td>
+                  <td class="num">3,625<br/><span style="font-size:8px;color:#64748b">(3,500+125)</span></td>
+                  <td class="num">7,500<br/><span style="font-size:8px;color:#64748b">(7,150+350)</span></td>
+                  <td class="num">9,400<br/><span style="font-size:8px;color:#64748b">(8,900+500)</span></td>
+                  <td>3.97% Base / 3.71% Stretch reach→lead capture.</td>
+                </tr>
+                <tr>
+                  <td><strong>Registrations</strong> <span style="font-size:8px;color:#64748b">(Lead→Reg %)</span></td>
+                  <td class="num">2,800<br/><span style="font-size:8px;color:#64748b">(80.0%)</span></td>
+                  <td class="num">6,000<br/><span style="font-size:8px;color:#64748b">(83.9%)</span></td>
+                  <td class="num">7,500<br/><span style="font-size:8px;color:#64748b">(84.3%)</span></td>
+                  <td>+3.9pp via WhatsApp 1-click reg &amp; club bulk QR.</td>
+                </tr>
+                <tr>
+                  <td><strong>Confirmed Regs</strong> <span style="font-size:8px;color:#64748b">(Reg→Conf %)</span></td>
+                  <td class="num">2,500<br/><span style="font-size:8px;color:#64748b">(89.3%)</span></td>
+                  <td class="num">5,550<br/><span style="font-size:8px;color:#64748b">(92.5%)</span></td>
+                  <td class="num">7,000<br/><span style="font-size:8px;color:#64748b">(93.3%)</span></td>
+                  <td>Waitlist &amp; 183-cancellation recovery workflows.</td>
+                </tr>
+                <tr>
+                  <td><strong>Reg. Visitors</strong> <span style="font-size:8px;color:#64748b">(Show-Up %)</span></td>
+                  <td class="num">1,925<br/><span style="font-size:8px;color:#be123c;font-weight:700">(77.0%)</span></td>
+                  <td class="num">4,650<br/><span style="font-size:8px;color:#047857;font-weight:700">(83.8%)</span></td>
+                  <td class="num">6,000<br/><span style="font-size:8px;color:#047857;font-weight:700">(85.7%)</span></td>
+                  <td>+6.8pp Base by cutting C02/C03 waste &amp; seat-lock UX.</td>
+                </tr>
+                <tr>
+                  <td><strong>Walk-In / Buddy Visitors</strong></td>
+                  <td class="num">125</td>
+                  <td class="num">350</td>
+                  <td class="num">500</td>
+                  <td>Structured Day-1 gate exit buddy pass capture.</td>
+                </tr>
+                <tr style="background:#eff6ff;">
+                  <td class="bold">Total Unique Verified Visitors</td>
+                  <td class="num bold">2,050</td>
+                  <td class="num bold" style="color:#1d4ed8;">5,000</td>
+                  <td class="num bold" style="color:#047857;">6,500</td>
+                  <td><strong>+143.9% Base / +217.1% Stretch</strong> vs. 2025 actuals.</td>
+                </tr>
+                <tr>
+                  <td><strong>Approved Spend / Budget</strong></td>
+                  <td class="num">₹2,74,000</td>
+                  <td class="num">₹6,00,000</td>
+                  <td class="num">₹6,00,000</td>
+                  <td>₹5.40L committed + ₹60k T-4w scaling reserve.</td>
+                </tr>
+                <tr>
+                  <td><strong>Blended CAC / Visitor</strong></td>
+                  <td class="num">₹133.66</td>
+                  <td class="num bold">₹120.00</td>
+                  <td class="num bold">₹92.31</td>
+                  <td>Anchored in Bengaluru Meta CPC ₹10–30 (+18% GST).</td>
+                </tr>
+                <tr>
+                  <td><strong>Avg Daily Gate Load</strong> <span style="font-size:8px;color:#64748b">(Cap 5,000)</span></td>
+                  <td class="num">1,388 (28%)</td>
+                  <td class="num">3,500 (70%)</td>
+                  <td class="num">4,713 (94%)</td>
+                  <td>1.40x Base / 1.45x Stretch visitor-days across 2 days.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout c-blue">
+            <strong>Diagnosis of 2025 Historical Bottleneck [Dataset Facts]:</strong> C02 Paid Social (₹93k, 58.6% show-up, ₹273.53 CAC, 12.2% opt-out) + C03 Creators (₹59k, 60.3% show-up, ₹337.14 CAC) consumed <strong>55.5% of spend (₹1.52L)</strong> for only <strong>25.1% of visitors (515)</strong>. Meanwhile, nurture email blasts delivered ~0.3pp lift (77.2% vs 76.9%), whereas brochure downloaders (82.4%) &amp; question submitters (85.7%) attended strongly.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>*Dataset Read me: 1.03M impressions cannot be summed from daily platform reach into unique people. 60 internal/staff/test records excluded.</span>
+      <span>Sources: CampusFest 2025 Workbook (deduplicated) · AISHE Bengaluru Urban · BMRCL Namma Metro · Meta India Benchmarks</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2 ==================== -->
+  <section class="slide">
+    <div>
+      <div class="header">
+        <div>
+          <div class="kicker">Portfolio Prioritization &amp; Resource Allocation (₹6,00,000 Budget)</div>
+          <h1>Slide 2 — Where Will You Place Your Bets?</h1>
+          <p class="subtitle">5 Differentiated Strategies Ranked by RICE · +2,950 Incremental Visitors Over 2,050 Baseline = 5,000 Base Target</p>
+        </div>
+        <div class="meta-badge">
+          <div>Framework: <strong>RICE (Reach × Impact × Conf / Effort)</strong></div>
+          <div>Committed: <strong>₹5,40,000</strong> + Reserve: <strong>₹60,000</strong></div>
+        </div>
+      </div>
+
+      <table style="border:1px solid #cbd5e1; border-radius:8px;">
+        <thead>
+          <tr>
+            <th style="width:4%">Rank</th>
+            <th style="width:17%">Strategy &amp; Decision</th>
+            <th style="width:24%">Concept &amp; Target Segment</th>
+            <th class="num" style="width:10%">Baseline → Target (Inc.)</th>
+            <th class="num" style="width:9%">Budget &amp; CAC</th>
+            <th class="num" style="width:7%">RICE Score</th>
+            <th style="width:15%">Resources &amp; Timeline</th>
+            <th style="width:14%">Test Method, KPI &amp; Risk</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#f0fdf4;">
+            <td class="bold">#1</td>
+            <td>
+              <strong>Inter-College Club Cohort Alliances &amp; Pods</strong><br/>
+              <span class="pill pill-green" style="margin-top:3px;">DOUBLE DOWN</span><br/>
+              <span style="font-size:8px;color:#475569;">Maps: C04 + C01</span>
+            </td>
+            <td>Partner with 50+ Bengaluru college clubs via competition blocks, coordinator quotas &amp; bulk 10–25 pass QRs.<br/><em>Seg: P1 (150k club/society students)</em></td>
+            <td class="num">775 → <strong>2,150</strong><br/><span style="color:#047857;font-weight:700;">(+1,375)</span></td>
+            <td class="num"><strong>₹2,10,000</strong><br/>(35.0%)<br/>₹97.67 CAC</td>
+            <td class="num bold">2,902.5<br/><span style="font-size:7.5px;color:#64748b;">2150×3×0.9/2</span></td>
+            <td>2 Partnerships Leads, 1 Ops Coord., prize/bus stipends.<br/><strong>T-10w → T-0w</strong> (MoUs by T-6w)</td>
+            <td><strong>Test:</strong> 10-college bulk QR vs single link pilot.<br/><strong>KPI:</strong> Show-up ≥88%.<br/><strong>Risk:</strong> April exam clashes.</td>
+          </tr>
+          <tr style="background:#f0fdf4;">
+            <td class="bold">#2</td>
+            <td>
+              <strong>&ldquo;3+1 Squad Pass&rdquo; Viral Referral &amp; Day-2 Loop</strong><br/>
+              <span class="pill pill-green" style="margin-top:3px;">DOUBLE DOWN</span><br/>
+              <span style="font-size:8px;color:#475569;">Maps: C05 + Walk-ins</span>
+            </td>
+            <td>Productized viral loop: bring 3 friends → 4th VIP fast-lane + sponsor voucher, plus Day-1 exit QR buddy pass for Day 2.<br/><em>Seg: P2 (200k peer circles)</em></td>
+            <td class="num">400 → <strong>1,350</strong><br/><span style="color:#047857;font-weight:700;">(+950)</span></td>
+            <td class="num"><strong>₹1,15,000</strong><br/>(19.2%)<br/>₹85.19 CAC</td>
+            <td class="num bold">2,295.0<br/><span style="font-size:7.5px;color:#64748b;">1350×3×0.85/1.5</span></td>
+            <td>1 Growth Eng, referral share widget, sponsor perk pool.<br/><strong>T-8w → Event D2</strong></td>
+            <td><strong>Test:</strong> A/B post-reg 3+1 unlock vs solo.<br/><strong>KPI:</strong> K-factor ≥0.35.<br/><strong>Risk:</strong> Self-referral fraud.</td>
+          </tr>
+          <tr>
+            <td class="bold">#3</td>
+            <td>
+              <strong>Interactive Programme Funnel, Search &amp; Rescue</strong><br/>
+              <span class="pill pill-blue" style="margin-top:3px;">TEST &amp; SCALE</span><br/>
+              <span style="font-size:8px;color:#475569;">Maps: C06 + C07 + CRO</span>
+            </td>
+            <td>Replace zero-lift email blasts with interactive schedule builder (82–86% show-up signal), ₹99 refundable seat-lock, WA waitlist rescue &amp; SEO.<br/><em>Seg: P3 Search + Stalled Pipeline</em></td>
+            <td class="num">360 → <strong>850</strong><br/><span style="color:#1d4ed8;font-weight:700;">(+490)</span></td>
+            <td class="num"><strong>₹95,000</strong><br/>(15.8%)<br/>₹111.76 CAC</td>
+            <td class="num bold">1,133.3<br/><span style="font-size:7.5px;color:#64748b;">850×2×0.8/1.2</span></td>
+            <td>1 Lifecycle PM, 1 FE Dev, WA API + gate scanner sync.<br/><strong>T-9w → T-0w</strong></td>
+            <td><strong>Test:</strong> Split-test ₹99 lock vs free QR on 20% traffic.<br/><strong>KPI:</strong> Conf→Vis ≥84%.<br/><strong>Risk:</strong> Form friction.</td>
+          </tr>
+          <tr>
+            <td class="bold">#4</td>
+            <td>
+              <strong>Deposit-Gated Click-to-WA Paid Social Pilot</strong><br/>
+              <span class="pill pill-amber" style="margin-top:3px;">SMALL-SCALE TEST</span><br/>
+              <span style="font-size:8px;color:#475569;">Maps: C02 Paid Social</span>
+            </td>
+            <td>Cap Paid Social at 15% (down from 33.9%). Geofenced 5km Metro Reels → WhatsApp commitment flow instead of broad web clicks.<br/><em>Seg: P3 Metro Youth (18–24)</em></td>
+            <td class="num">340 → <strong>450</strong><br/><span style="color:#b45309;font-weight:700;">(+110)</span></td>
+            <td class="num"><strong>₹90,000</strong><br/>(15.0%)<br/>₹200.00 CAC</td>
+            <td class="num bold">247.5<br/><span style="font-size:7.5px;color:#64748b;">450×1.5×0.55/1.5</span></td>
+            <td>1 Perf Marketer, Reels creative editor, ₹30k initial test tranche.<br/><strong>T-7w → T-2w</strong></td>
+            <td><strong>Test:</strong> 14-day ₹30k geo-gate before unlocking ₹60k.<br/><strong>KPI:</strong> Opt-out ≤6%.<br/><strong>Risk:</strong> CPM spike + low intent.</td>
+          </tr>
+          <tr style="background:#fff1f2;">
+            <td class="bold">#5</td>
+            <td>
+              <strong>Flat-Fee Creators → Rev-Share / Sponsor Only</strong><br/>
+              <span class="pill pill-rose" style="margin-top:3px;">REJECT FLAT-FEE</span><br/>
+              <span style="font-size:8px;color:#475569;">Maps: C03 Creators</span>
+            </td>
+            <td>Reject upfront flat fees (worst 2025 CAC ₹337.14, 60.3% show-up). Allow only ₹150/verified check-in affiliate codes &amp; sponsor-funded drops.<br/><em>Seg: Micro-creators (5k–30k)</em></td>
+            <td class="num">175 → <strong>200</strong><br/><span style="color:#be123c;font-weight:700;">(+25)</span></td>
+            <td class="num"><strong>₹30,000</strong><br/>(5.0%)<br/>₹150.00 CAC</td>
+            <td class="num bold">40.0<br/><span style="font-size:7.5px;color:#64748b;">200×1×0.4/2.0</span></td>
+            <td>0.5 Creator Coord, UTM code generator, Beardo/sponsor barter.<br/><strong>T-6w → T-0w</strong></td>
+            <td><strong>Test:</strong> Pure bounty pilot; ₹0 fixed retainer.<br/><strong>KPI:</strong> Bounty check-in CAC ≤₹150.<br/><strong>Risk:</strong> Low macro uptake.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout-row">
+        <div class="callout c-green">
+          <strong>Double Down (#1 &amp; #2 — 54.2% Budget + ₹60k Reserve):</strong> C04 &amp; C05 delivered the highest show-up (91.7% &amp; 85.9%) and lowest CAC (₹80.52 &amp; ₹69.09). Investing ₹3.25L + T-4w reserve here generates <strong>70% of target attendance (3,500/5,000)</strong> with lowest execution risk.
+        </div>
+        <div class="callout c-amber">
+          <strong>Test Small &amp; Gate (#3 &amp; #4 — 30.8% Budget):</strong> #3 fixes the 575 no-show &amp; 300 leaked-reg bottleneck before buying more traffic. #4 caps Paid Social at ₹30k initial test—if opt-outs &gt;8% or engagement &lt;30%, remaining ₹60k auto-sweeps to #1 &amp; #2.
+        </div>
+        <div class="callout c-rose">
+          <strong>Explicitly Rejected Tradeoff (#5):</strong> Rejecting flat-fee macro influencers frees ₹29k+ vs. 2025 burn, avoiding vanity reach without gate attendance. <strong>Overlap Guard:</strong> Deduplicate referral codes against club bulk passes at check-in so bounties aren't double-paid.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Reconciliation: 2,150 + 1,350 + 850 + 450 + 200 = 5,000 Base Visitors (+2,950 vs 2,050) | ₹210k + ₹115k + ₹95k + ₹90k + ₹30k + ₹60k Reserve = ₹6,00,000</span>
+      <span>Slide 2 of 3 · CampusFest Growth Strategy</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3 ==================== -->
+  <section class="slide">
+    <div>
+      <div class="header">
+        <div>
+          <div class="kicker">Operational Experimentation, Telemetry &amp; AI Governance</div>
+          <h1>Slide 3 — How Will You Know What&rsquo;s Working?</h1>
+          <p class="subtitle">Real-Time Leading/Lagging Thresholds, Scale/Modify/Stop Rules &amp; Growth Center Command Loop</p>
+        </div>
+        <div class="meta-badge">
+          <div>Review Cadence: <strong>48h Leading Pulse + Weekly T-Gate</strong></div>
+          <div>Platform: <strong>Growth Center Dashboard + AI Analyst</strong></div>
+        </div>
+      </div>
+
+      <table style="border:1px solid #cbd5e1; border-radius:8px;">
+        <thead>
+          <tr>
+            <th style="width:14%">Strategy &amp; Critical Variables</th>
+            <th style="width:17%">Leading Signals (Early)</th>
+            <th style="width:14%">Lagging KPIs</th>
+            <th style="width:18%">Scale vs. Failure Thresholds</th>
+            <th style="width:19%">Scale / Modify / Stop Actions</th>
+            <th style="width:18%">Contingency Plan (If Triggered)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>#1 Club Cohort Pods</strong><br/><span style="font-size:8px;color:#475569;">Vars: MoU speed, pod churn, April exams</span></td>
+            <td>Signed club MoUs/wk, bulk QR cohort size (≥8/club), brochure downloads</td>
+            <td>Confirmed club regs, verified check-ins, Cohort CAC (≤₹98)</td>
+            <td><span style="color:#047857;font-weight:700;">Success:</span> ≥25 clubs by T-5w; Show-up ≥88%; CAC ≤₹100<br/><span style="color:#be123c;font-weight:700;">Fail:</span> &lt;12 clubs by T-5w or Conf &lt;70%</td>
+            <td><strong>Scale:</strong> Deploy +₹35k reserve to top 15 clubs.<br/><strong>Modify:</strong> Swap pods &lt;5 regs/14d.<br/><strong>Stop:</strong> Freeze zero-output stipends.</td>
+            <td>If VTU/eng. exams clash &gt;20%, pivot instantly to BBA/BCom/Design campuses (Christ, Jain, St. Joseph's).</td>
+          </tr>
+          <tr>
+            <td><strong>#2 Squad Pass Loop</strong><br/><span style="font-size:8px;color:#475569;">Vars: Share CTR, fraud/self-refs, D2 return</span></td>
+            <td>Post-reg share rate (%), invite clicks/reg, 2/3-filled incomplete squads</td>
+            <td>Verified friend check-ins, Day-2 buddy walk-ins, CAC ≤₹85</td>
+            <td><span style="color:#047857;font-weight:700;">Success:</span> Share ≥28%; K ≥0.35; Show-up ≥86%<br/><span style="color:#be123c;font-weight:700;">Fail:</span> K &lt;0.15 at T-4w or &gt;10% duplicate IDs</td>
+            <td><strong>Scale:</strong> Release +₹25k reserve for 2+1 sprints.<br/><strong>Modify:</strong> Drop 3+1→2+1 for 2/3 squads at T-7d.<br/><strong>Stop:</strong> Gate perks behind college ID scan.</td>
+            <td>If digital K &lt;0.25, distribute physical Day-1 exit buddy wristbands at gate to lift Day-2 arrivals.</td>
+          </tr>
+          <tr>
+            <td><strong>#3 Programme &amp; CRO</strong><br/><span style="font-size:8px;color:#475569;">Vars: ₹99 deposit friction, opt-outs, gate speed</span></td>
+            <td>Schedule builder completion %, event Q&amp;As, waitlist recovery, opt-out &lt;4%</td>
+            <td>Conf→Vis show-up (≥84%), gate denied/pending &lt;1%</td>
+            <td><span style="color:#047857;font-weight:700;">Success:</span> Builder ≥55%; Seat-lock show-up ≥88%; Opt-out ≤4%<br/><span style="color:#be123c;font-weight:700;">Fail:</span> L→R drops &gt;15pp or opt-out &gt;6%</td>
+            <td><strong>Scale:</strong> Roll out seat-lock across all channels.<br/><strong>Modify:</strong> Switch to free Priority QR + VIP add-on.<br/><strong>Stop:</strong> Halt blasts &gt;5% opt-out.</td>
+            <td>Pre-issue offline cached QR 24h pre-fest + dedicated manual desk to eliminate 50 denied / 30 pending errors.</td>
+          </tr>
+          <tr>
+            <td><strong>#4 Paid Social Pilot</strong><br/><span style="font-size:8px;color:#475569;">Vars: Bengaluru CPM, Reels CTR, WA drop-off</span></td>
+            <td>CPC ≤₹15, Click-to-WA ≥35%, schedule/brochure engage ≥45%, opt-out &lt;6%</td>
+            <td>Confirmed regs, Verified CAC ≤₹200 (vs ₹273.53 2025)</td>
+            <td><span style="color:#047857;font-weight:700;">Success:</span> Conf CAC ≤₹140 &amp; engage ≥45% at ₹30k gate<br/><span style="color:#be123c;font-weight:700;">Fail:</span> Conf CAC &gt;₹180 or opt-out &gt;8%</td>
+            <td><strong>Scale:</strong> Unlock remaining ₹60k (cap ≤15% total).<br/><strong>Modify:</strong> Kill static ads; Reels prize hooks only.<br/><strong>Stop:</strong> Hard kill at ₹30k test gate.</td>
+            <td>Sweep remaining ₹60k straight into Strategy #1 College Partnerships &amp; #2 Squad Pass at ~₹80–85 CAC.</td>
+          </tr>
+          <tr>
+            <td><strong>#5 Rev-Share Creators</strong><br/><span style="font-size:8px;color:#475569;">Vars: Affiliate uptake, code attribution</span></td>
+            <td>Active micro-creators signed, unique UTM code redemptions, brochure % &gt;40%</td>
+            <td>Verified check-ins per code, Payout CAC ≤₹150</td>
+            <td><span style="color:#047857;font-weight:700;">Success:</span> ≥10 creators driving ≥15 verified check-ins each<br/><span style="color:#be123c;font-weight:700;">Fail:</span> &lt;5 signed or check-in conv &lt;50%</td>
+            <td><strong>Scale:</strong> Pure variable ₹150/check-in bounty only.<br/><strong>Modify:</strong> Offer backstage/sponsor hampers.<br/><strong>Stop:</strong> Zero flat fees; sweep ₹30k if &lt;5 sign.</td>
+            <td>Replace external macro creators with student media-club Reels &amp; past-artist UGC at zero fixed cost.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout c-blue" style="margin-top:9px; display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+        <div>
+          <div style="font-weight:700; font-size:10px; color:#1e3a8a; margin-bottom:3px;">How the Growth Center Dashboard Supports These Decisions</div>
+          <ul class="list-tight" style="margin-bottom:0;">
+            <li><strong>Asia/Kolkata Snapshot Cutoff:</strong> Tracks launch vs. revised goals &amp; historical pacing without future outcome leakage.</li>
+            <li><strong>Spend % vs. Visitor % &amp; Cohort Charts:</strong> Instantly flags Paid Social/Creator burn traps &amp; February-style show-up troughs.</li>
+            <li><strong>Campaign &amp; Task Persistence:</strong> Logging metrics, editing budgets, or resolving overdue tasks updates funnel projections live.</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-weight:700; font-size:10px; color:#1e3a8a; margin-bottom:3px;">How the Embedded AI Growth Analyst Closes the Loop</div>
+          <ul class="list-tight" style="margin-bottom:0;">
+            <li><strong>Live SQL Tool Grounding:</strong> Queries current SQLite tables (never hardcoded), separates correlation from causation, &amp; flags missing data.</li>
+            <li><strong>Sensitivity &amp; What-If Sandbox:</strong> Simulates exact +10% conversion &amp; +₹50k budget shifts with diminishing-returns bounds.</li>
+            <li><strong>Human-in-the-Loop Execution:</strong> Proposes concrete tasks &amp; budget shifts as confirmation cards; writes to DB only after approval.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Operational Decision Cadence: Daily gate/opt-out anomaly alerts · T-5w Paid Social ₹30k Go/Kill Gate · T-4w ₹60k Dynamic Reserve Deployment</span>
+      <span>Slide 3 of 3 · CampusFest Growth Strategy</span>
+    </div>
+  </section>
+
+</body>
+</html>
